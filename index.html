@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Занятия с репетитором</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"></span> Репетитор</div>
+      <p id="demo-label" class="demo-label" hidden>Демонстрационные данные</p>
+    </header>
+
+    <main>
+      <section id="catalog-view" aria-labelledby="catalog-title">
+        <header class="intro">
+          <div class="intro-copy">
+            <p id="profile-name" class="profile-name" hidden></p>
+            <h1 id="catalog-title" tabindex="-1">Занятия с репетитором</h1>
+            <p id="profile-subject" class="subject"></p>
+            <p id="profile-description" class="intro-description"></p>
+          </div>
+          <div class="profile-visual">
+            <img id="portrait" alt="" width="560" height="380" hidden>
+            <div id="portrait-placeholder" class="illustration" aria-hidden="true">
+              <div class="notebook"><span></span></div>
+              <div class="pencil"></div>
+            </div>
+          </div>
+        </header>
+
+        <section class="services" aria-labelledby="services-title">
+          <h2 id="services-title">Услуги</h2>
+          <div id="service-list" class="service-list"></div>
+        </section>
+      </section>
+
+      <section id="service-view" aria-labelledby="service-title" hidden>
+        <a id="back-link" class="back-link" href="#">
+          <span aria-hidden="true">←</span> К услугам
+        </a>
+        <div class="service-layout">
+          <article class="service-description">
+            <h1 id="service-title" tabindex="-1"></h1>
+            <p id="service-summary" class="service-summary"></p>
+            <h2>Кому подойдёт</h2>
+            <p id="service-audience"></p>
+            <h2>Как пройдёт занятие</h2>
+            <p id="service-process"></p>
+            <h2>Результат занятия</h2>
+            <p id="service-outcome"></p>
+          </article>
+          <aside class="booking" aria-label="Условия занятия и запись">
+            <dl class="facts">
+              <div><dt>Формат</dt><dd id="service-format"></dd></div>
+              <div><dt>Длительность</dt><dd id="service-duration"></dd></div>
+              <div><dt>Стоимость</dt><dd id="service-price"></dd></div>
+            </dl>
+            <div id="booking-action"></div>
+            <p id="booking-note" class="booking-note"></p>
+            <button id="copy-contact" class="secondary" type="button" hidden>Скопировать контакт и сообщение</button>
+            <textarea id="copy-fallback" aria-label="Контакт и текст сообщения для копирования" rows="4" readonly hidden></textarea>
+            <p id="booking-status" class="status" role="status"></p>
+          </aside>
+        </div>
+      </section>
+      <section id="about-view" class="tab-panel" aria-labelledby="about-title" hidden>
+        <h1 id="about-title" tabindex="-1">О репетиторе</h1>
+        <p id="about-name" hidden></p>
+        <p id="about-subject" class="subject"></p>
+        <div id="about-trial" hidden>
+          <h2>Как проходит пробное занятие</h2>
+          <p id="about-trial-description"></p>
+        </div>
+      </section>
+      <section id="contact-view" class="tab-panel" aria-labelledby="contact-title" hidden>
+        <h1 id="contact-title" tabindex="-1">Связаться</h1>
+        <p>Задайте вопрос о занятиях в личном чате репетитора.</p>
+        <p id="contact-placeholder" class="booking-note">Ссылка на чат появится позже.</p>
+        <a id="contact-chat" class="primary" hidden>Написать в Telegram</a>
+      </section>
+      <noscript><p>Включите JavaScript, чтобы открыть каталог занятий.</p></noscript>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Разделы приложения">
+    <a href="#catalog" aria-current="page"><span class="nav-icon nav-list" aria-hidden="true"></span>Услуги</a>
+    <a href="#about"><span class="nav-icon nav-person" aria-hidden="true"></span>О репетиторе</a>
+    <a href="#contact"><span class="nav-icon nav-chat" aria-hidden="true"></span>Связаться</a>
+  </nav>
+
+  <template id="service-template">
+    <article class="service-card">
+      <h3></h3>
+      <p class="card-summary"></p>
+      <p class="card-format"></p>
+      <div class="card-footer">
+        <p class="card-price"></p>
+        <a class="details-link">Подробнее <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
